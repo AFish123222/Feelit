@@ -3,15 +3,29 @@ package com.fish.feelit;
 //TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
 // 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
 public class Main {
-    static void main() {
-        //TIP 当文本光标位于高亮显示的文本处时按 <shortcut actionId="ShowIntentionActions"/>
-        // 查看 IntelliJ IDEA 建议如何修正。
-        IO.println(String.format("Hello and welcome!"));
+    static void main() throws InterruptedException {
+        PhysicalObject[] phyObjs = new PhysicalObject[0];
+        // Ball obj = Ball(String name, float mass, float quantity)
+        Particle particleA = Particle("A",10f , 1f);
+        phyObjs[0] = particleA;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP 按 <shortcut actionId="Debug"/> 开始调试代码。我们已经设置了一个 <icon src="AllIcons.Debugger.Db_set_breakpoint"/> 断点
-            // 但您始终可以通过按 <shortcut actionId="ToggleLineBreakpoint"/> 添加更多断点。
-            IO.println("i = " + i);
+        ElectricField[] eFields = new ElectricField[0];
+//        UniformElectricField eFieldA = UniformElectricField(String name,vec fieldVector);
+        UniformElectricField eFieldA = UniformElectricField("Ea",2.0f,45*DEGEREE);
+        eFields[0] = eFieldA;
+        ElectricField resultantElectricField = ElectricField.getElectricField().Summarize(eFieldA);
+
+        World world2d =  World.init(WORLD2d);
+
+        // Main Cycle
+        while (!window.shouldClosed()) {
+            for(PhysicalObject phyObj : phyObjs) {
+                phyObj.setup();
+                phyObj.draw();
+            }
+            Thread.sleep(10);
         }
+
+        world2d.close();
     }
 }
