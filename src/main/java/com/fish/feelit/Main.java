@@ -1,12 +1,15 @@
 package com.fish.feelit;
 
+import com.fish.feelit.gameobject.phyobj.Particle;
+import com.fish.feelit.gameobject.phyobj.PhysicalObject;
+
 //TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
 // 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
 public class Main {
     static void main() throws InterruptedException {
         PhysicalObject[] phyObjs = new PhysicalObject[0];
         // Ball obj = Ball(String name, float mass, float quantity)
-        Particle particleA = Particle("A",10f , 1f);
+        Particle particleA = new Particle("A",10f , 1f, 0f, 0f, 0f, 0f);
         phyObjs[0] = particleA;
 
         ElectricField[] eFields = new ElectricField[0];
@@ -16,14 +19,16 @@ public class Main {
         ElectricField resultantElectricField = ElectricField.getElectricField().Summarize(eFieldA);
 
         World world2d =  World.init(WORLD2d);
-
+        float dt = 0.1f;
         // Main Cycle
         while (!window.shouldClosed()) {
-            for(PhysicalObject phyObj : phyObjs) {
-                phyObj.setup();
-                phyObj.draw();
-            }
-            Thread.sleep(10);
+//            for(PhysicalObject phyObj : phyObjs) {
+//                phyObj.setup(resultantElectricField, dt);
+//                phyObj.draw();
+//            }
+            particleA.setup();
+            particleA.draw();
+            Thread.sleep((long) dt*1000);
         }
 
         world2d.close();
