@@ -1,7 +1,5 @@
 package com.fish.feelit.gameobject;
 
-import
-
 import org.lwjgl.opengl.GL;
 
 import java.nio.FloatBuffer;
@@ -72,9 +70,8 @@ public class World {
         memFree(vertexBuffer);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         World w = new World();
-        w.createWindow();
         w.setupAndInitializeOpenGLContext();
         w.renderTriangle();
     }
