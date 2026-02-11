@@ -1,7 +1,10 @@
 package com.fish.feelit;
 
+import com.fish.feelit.gameobject.World;
 import com.fish.feelit.gameobject.phyobj.Particle;
 import com.fish.feelit.gameobject.phyobj.PhysicalObject;
+
+import static java.awt.SystemColor.window;
 
 //TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
 // 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
@@ -18,7 +21,7 @@ public class Main {
         eFields[0] = eFieldA;
         ElectricField resultantElectricField = ElectricField.getElectricField().Summarize(eFieldA);
 
-        World world2d =  World.init(WORLD2d);
+        World world2d =  new World();
         float dt = 0.1f;
         // Main Cycle
         while (!window.shouldClosed()) {
