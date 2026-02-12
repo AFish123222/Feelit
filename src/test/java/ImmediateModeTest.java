@@ -1,10 +1,7 @@
 
-
-import com.fish.feelit.gameobject.phyobj.Particle;
 import org.lwjgl.opengl.GL;
 
 import java.util.ArrayList;
-import java.util.Vector;
 
 import static java.lang.Math.*;
 import static org.lwjgl.glfw.GLFW.*;
@@ -13,6 +10,7 @@ import static org.lwjgl.opengl.GL11.*;
 public class ImmediateModeTest {
     public static final float g = 0.1f;
 
+    // 内部类(inner class)作c++结构体(struct)
     static class Particle {
         float x, y;
         float vx,vy;
