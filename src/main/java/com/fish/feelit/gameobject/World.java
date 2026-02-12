@@ -41,26 +41,17 @@ public class World {
         };
     }
 
-    public void getCircleVertices(int x0, int y0, int radius) {
-        float theta = 0;
-        float deltaTheta = (float) (10/ ( PI * 2 ));
-        float[] vertices = new float[0];
-        while (theta < 2 * PI) {
-            float[] triVertices = World.getTriangleVertices(
-                    (float) x0,                      (float) y0, // 圆形O
-                    (float) cos(theta),              (float) sin(theta),
-                    (float) cos(theta + deltaTheta), (float) sin(theta + deltaTheta)
-            ); // 长度为9
-            int i = 0;
-            for (float coordinates : triVertices ) {
-                byte len = (byte) (vertices.length);
-                vertices[len + i] = triVertices[i];
-            }
-
-
-
-            theta += deltaTheta;
+    public void drawCircle(float x0, float y0, float radius) {
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(0.0f, 0.0f);
+        for (int i = 0; i <= 50; i++) {
+            float angle = (float) (2.0f * PI * i / 50);
+            float x = (float) (cos(angle) * radius + x0);
+            float y = (float) (sin(angle) * radius + y0);
+            glVertex2f(x, y);
         }
+        glEnd();
     }
 
     private void createWindow() {
@@ -80,7 +71,7 @@ public class World {
 
 
 
-    static void main(String[] args) {
+    static void main(String[] args) throws InterruptedException {
         World w = new World();
 
         float[] vertices = w.getTriangleVertices(
@@ -99,10 +90,11 @@ public class World {
 
             glColor3f(0.0f, 1.0f, 0.0f);
 
-            glEnableClientState(GL_VERTEX_ARRAY);
-            glVertexPointer(3, GL_FLOAT, 0, vertexBuffer);
-            glDrawArrays(GL_TRIANGLES, 0, 3);
-            glDisableClientState(GL_VERTEX_ARRAY);
+//            glEnableClientState(GL_VERTEX_ARRAY);
+//            glVertexPointer(3, GL_FLOAT, 0, vertexBuffer);
+//            glDrawArrays(GL_TRIANGLES, 0, 3);
+//            glDisableClientState(GL_VERTEX_ARRAY);
+            w.drawCircle(0.4f, 0.6f, 0.1f);
 
             glfwSwapBuffers(w.getWindow());
         }
