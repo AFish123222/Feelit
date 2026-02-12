@@ -1,4 +1,3 @@
-
 import org.lwjgl.opengl.GL;
 
 import java.util.ArrayList;
