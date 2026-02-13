@@ -28,8 +28,8 @@ public class Feelit implements Runnable {
         pars.add(new Particle("B",-1.0D, 0.0D, 0.0D, 0.0D, 1.0f, 0.2D, 0.2D, 0.0f, 1.0f, 0.0f));
 
         long tick = 1;
-        byte tickPerSecond = 20;
-        float dt = 1f/tickPerSecond;
+        byte tickPerSecond = 100;
+        double dt = 1f/tickPerSecond;
         while (!glfwWindowShouldClose(window)) {
             glfwPollEvents();
             // ESC退出

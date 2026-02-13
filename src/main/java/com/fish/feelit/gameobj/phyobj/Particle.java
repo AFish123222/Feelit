@@ -57,7 +57,7 @@ public class Particle extends PhysicalObject {
          *
          * @param dt 传入时间间隔
          */
-        public void update(float dt) {
+        public void update(double dt) {
                 double B = 1D;
                 double E = 0.03D;
                 // 合成力
@@ -70,9 +70,9 @@ public class Particle extends PhysicalObject {
                 double ay = Fy / mass;
 
                 // 步进
-                vx += ax * (double)dt;
-                vy += ay * (double)dt;
-                x += vx * (double)dt;
-                y += vy * (double)dt;
+                vx += ax * dt;
+                vy += ay * dt;
+                x  += vx * dt;
+                y  += vy * dt;
         }
 }
