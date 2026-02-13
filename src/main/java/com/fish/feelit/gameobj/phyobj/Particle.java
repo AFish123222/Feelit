@@ -69,7 +69,10 @@ public class Particle extends PhysicalObject {
                 double ax = Fx / mass;
                 double ay = Fy / mass;
 
-                // 步进
+                // 步进(积分)
+                /*
+                    此处可理解为矩形近似积分法，dS += f*dx
+                 */
                 vx += ax * dt;
                 vy += ay * dt;
                 x  += vx * dt;
