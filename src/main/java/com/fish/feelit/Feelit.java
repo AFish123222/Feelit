@@ -15,6 +15,10 @@ import java.util.ArrayList;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
 
+/**
+ * <h1>悟理 Feelit</h1>
+ * <q>> Don't try to understand it.Feel it.    ----<i>TENET</i></q>
+ */
 public class Feelit implements Runnable {
     @Override
     public void run() {
@@ -30,7 +34,7 @@ public class Feelit implements Runnable {
 
 
         long tick = 1;
-        byte tickPerSecond = 100;
+        byte tickPerSecond = 20;
         double dt = 1f/tickPerSecond;
         while (!glfwWindowShouldClose(window)) {
             glfwPollEvents();
