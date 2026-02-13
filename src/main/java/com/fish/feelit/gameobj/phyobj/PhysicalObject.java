@@ -7,6 +7,7 @@ public class PhysicalObject {
         protected String name;
         protected double x, y;
         protected double vx, vy;
+        protected double ax,ay;
 
         /**<h4>物理物体类的构造函数PhysicalObject()}</h4>
          *
@@ -22,5 +23,7 @@ public class PhysicalObject {
                 this.y = y;
                 this.vx = vx;
                 this.vy = vy;
+                this.ax = 0D;
+                this.ay = 0D;
         }
 }
