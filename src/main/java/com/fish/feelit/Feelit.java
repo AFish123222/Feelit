@@ -24,8 +24,8 @@ public class Feelit implements Runnable {
         long window = world.getWindow();
 
         ArrayList<Particle> pars = new ArrayList<>();
-        pars.add(new Particle("A",0.0f, 0.0f, 0.1f, 0.0f, 1.0f, 0.2f, 0.3f, 1.0f, 0.0f, 0.0f));
-        pars.add(new Particle("B",-1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.2f, 0.2f, 0.0f, 1.0f, 0.0f));
+        pars.add(new Particle("A",0.0D, 0.0D, 0.1D, 0.0D, 1.0f, 0.2D, 0.3D, 1.0f, 0.0f, 0.0f));
+        pars.add(new Particle("B",-1.0D, 0.0D, 0.0D, 0.0D, 1.0f, 0.2D, 0.2D, 0.0f, 1.0f, 0.0f));
 
         long tick = 1;
         byte tickPerSecond = 20;

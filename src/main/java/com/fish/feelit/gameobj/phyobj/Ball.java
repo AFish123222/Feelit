@@ -1,9 +1,9 @@
 package com.fish.feelit.gameobj.phyobj;
 
-import com.fish.feelit.Main;
+import com.fish.feelit.Feelit;
 
 /**
- * <h1>球类</h1>(相较于{@link Main.Particle}受重力mg)</br>
+ * <h1>球类</h1>(相较于{@link Particle}受重力mg)</br>
  * <p>
  * 父类：物理物体{@link PhysicalObject}
  */

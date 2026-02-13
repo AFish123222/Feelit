@@ -12,8 +12,8 @@ import static org.lwjgl.opengl.GL11.glVertex2f;
  */
 public class Particle extends PhysicalObject {
        private float radius;
-       private float mass;
-       private float quantity; //电荷量q
+       private double mass;
+       private double quantity; //电荷量q
        private float r,g,b; //粒子颜色
 
         /** <h5>Particle粒子类的构造函数{@link #Particle(String, float, float, float, float, float, float, float, float, float, float)}</h5>
@@ -29,7 +29,7 @@ public class Particle extends PhysicalObject {
          * @param g 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          * @param b 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          */
-        public Particle(String name, double x, double y, double vx, double vy, float radius, float mass, float quantity, float r, float g, float b) {
+        public Particle(String name, double x, double y, double vx, double vy, float radius, double mass, double quantity, float r, float g, float b) {
                 super(name,x, y, vx, vy);
                 this.radius = radius;
                 this.mass = mass;
@@ -58,8 +58,8 @@ public class Particle extends PhysicalObject {
          * @param dt 传入时间间隔
          */
         public void update(float dt) {
-                float B = 1f;
-                float E = 0.03f;
+                double B = 1D;
+                double E = 0.03D;
                 // 合成力
                 // TODO: 改用自造的vec2d
                 double Fx = quantity * vy * B;
