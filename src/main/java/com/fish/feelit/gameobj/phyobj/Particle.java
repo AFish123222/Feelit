@@ -76,22 +76,22 @@ public class Particle extends PhysicalObject {
                                 return vylast + aylast * dt;
                         }
                 }
-                // 合成力
-                // TODO: 改用自造的vec2d
-                double Fx = quantity * vy * B;
-                double Fy = quantity * E - quantity * vx * B ;
-
-                double ax0 = ax;
-                double ay0 = ay;
-                // 牛二
-                double ax1 = Fx / mass;
-                double ay1 = Fy / mass;
-
-                double vx0 = vx;
-                double vy0 = vy;
-
-                double x0 = x;
-                double y0 = y;
+//                // 合成力
+//                // TODO: 改用自造的vec2d
+//                double Fx = quantity * vy * B;
+//                double Fy = quantity * E - quantity * vx * B ;
+//
+//                double ax0 = ax;
+//                double ay0 = ay;
+//                // 牛二
+//                double ax1 = Fx / mass;
+//                double ay1 = Fy / mass;
+//
+//                double vx0 = vx;
+//                double vy0 = vy;
+//
+//                double x0 = x;
+//                double y0 = y;
 
                 class Integral {//积分法集锦
                         // 矩形积分
@@ -131,9 +131,43 @@ public class Particle extends PhysicalObject {
 //                double vy1 = vy0 + (ay0 + ay1) * dt * 0.5D;
 //                double x1  = x0  + (vx0 + vx1) * dt * 0.5D; //dx = v·dt
 //                double y1  = y0 +  (vy0 + vy1) * dt * 0.5D;
-                // RK4四阶龙格-库塔方法
+        // RK4四阶龙格-库塔方法
+        // ???
+                Fuctions f = new Fuctions();
+            // dv = a·dt
+                double vx0 = vx;
+                        double vy0 = vy;
+                double ax0 = f.ax(vy0);
+                        double ay0 = f.ay(vx0);
+                double kvx1 = ax0 ;
+                        double kvy1 = ay0;
+                double kvx2 = (quantity * (vy0 + kvy1*(dt*0.5D)) * B)/mass;
+                        double kvy2 = (quantity * E - quantity * (vx0 + kvx1*(dt*0.5D)) * B)/mass;
+                double kvx3 = (quantity * (vy0 + kvy2*(dt*0.5D) ) * B)/mass;
+                        double kvy3 = (quantity * E - quantity * (vx0 + kvx2*(dt*0.5D) ) * B)/mass;
+                double kvx4 = (quantity * (vy0 + kvy3*dt) * B)/mass;
+                        double kvy4 = (quantity * E - quantity * (vx0 + kvx3*dt) * B)/mass;
+                double axr = (kvx1 + 2*kvx2 + 2*kvx3 + kvx4)/6;
+                        double ayr = (kvy1 + 2*kvy2 + 2*kvy3 + kvy4)/6;
+                double vxr = vx0 + axr*dt;
+                        double vyr = vy0 + ayr*dt;
+            // dx = v·dt
+                double x0 = x;
+                        double y0 = y;
+                double Vx = vxr;
+                        double Vy = vyr;
+                double kx1 = Vx;
+                        double ky1 = Vy;
+                double kx2 = x0 + kx1*(dt*0.5D);
+                        double ky2 = y0 + ky1*(dt*0.5F);
+                double kx3 = x0 + kx2*(dt*0.5D);
+                        double ky3 = y0 + ky2*(dt*0.5D);
+                double kx4 = x0 + kx3*dt;
+                        double ky4 = y0 + ky3*dt;
+                double xr = x0 + (kx1 + 2*kx2 + 2*kx3 + kx4)*dt;
+                        double yr = y0 + (ky1 + 2*ky2 + 2*ky3 + ky4)*dt;
 
-                //更新字段
+        //更新字段
                 ax = axr;//r->result
                 ay = ayr;
                 vx = vxr;
