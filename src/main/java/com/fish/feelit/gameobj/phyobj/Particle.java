@@ -29,7 +29,7 @@ public class Particle extends PhysicalObject {
          * @param g 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          * @param b 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          */
-        public Particle(String name, float x, float y, float vx, float vy, float radius, float mass, float quantity, float r, float g, float b) {
+        public Particle(String name, double x, double y, double vx, double vy, float radius, float mass, float quantity, float r, float g, float b) {
                 super(name,x, y, vx, vy);
                 this.radius = radius;
                 this.mass = mass;
@@ -46,7 +46,7 @@ public class Particle extends PhysicalObject {
                 glColor3f(r, g, b);
                 glPointSize(radius);
                 glBegin(GL_POINTS);
-                glVertex2f(x, y);
+                glVertex2f((float) x, (float) y);
                 glEnd();
         }
 
@@ -62,17 +62,17 @@ public class Particle extends PhysicalObject {
                 float E = 0.03f;
                 // 合成力
                 // TODO: 改用自造的vec2d
-                float Fx = quantity * vy * B;
-                float Fy = quantity * E - quantity * vx * B ;
+                double Fx = quantity * vy * B;
+                double Fy = quantity * E - quantity * vx * B ;
 
                 // 牛二
-                float ax = Fx / mass;
-                float ay = Fy / mass;
+                double ax = Fx / mass;
+                double ay = Fy / mass;
 
                 // 步进
-                vx += ax * dt;
-                vy += ay * dt;
-                x += vx * dt;
-                y += vy * dt;
+                vx += ax * (double)dt;
+                vy += ay * (double)dt;
+                x += vx * (double)dt;
+                y += vy * (double)dt;
         }
 }

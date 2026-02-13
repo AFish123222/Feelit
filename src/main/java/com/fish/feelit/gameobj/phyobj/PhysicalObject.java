@@ -5,10 +5,10 @@ package com.fish.feelit.gameobj.phyobj;
  */
 public class PhysicalObject {
         protected String name;
-        protected float x, y;
-        protected float vx, vy;
+        protected double x, y;
+        protected double vx, vy;
 
-        /**<h5>物理物体类的构造函数{@link #PhysicalObject(String, float, float, float, float)}</h5>
+        /**<h4>物理物体类的构造函数PhysicalObject()}</h4>
          *
          * @param name 实例名
          * @param x 初位置: (x,y)
@@ -16,7 +16,7 @@ public class PhysicalObject {
          * @param vx 初速: vec(vx,vy)
          * @param vy 初速: vec(vx,xy)
          */
-        public PhysicalObject(String name, float x, float y, float vx, float vy) {
+        public PhysicalObject(String name, double x, double y, double vx, double vy) {
                 this.name = name;
                 this.x = x;
                 this.y = y;
