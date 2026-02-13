@@ -1,22 +1,22 @@
-package dev.fish.feelit.util.log;
-
-import com.fish.feelit.gameobject.phyobj.Particle;
+package com.fish.feelit.util.log;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
 /**
- * 日志类
+ * <h1>日志类</h1>
+ * 打印<b>日志</b>调{@link #info(String msg)}、{@link #warning(String msg)}、{@link #error(String)}
+ * 打印<b>变量值</b>调{@link #printParamValue(String paramName, Object ParamValue)}
  */
 public class Logger {
         private static final SimpleDateFormat printDateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
 
         /**
          * 调用{@link #info(String msg)}打印所传入形参的值<br>
-         * <p>
+         * --- </br>
          * 打印模板：[<u>time</u>}] [INFO] Parameter <u>paramName</u> is <u>ParamValue</u> <br>
-         * <p>
-         * 暂时不支持自动对齐
+         * ---</br>
+         * 暂不支持:<b>自动对齐</b>
          *
          * @param paramName 形参名
          * @param paramValue 传入形参(支持null, {@link Boolean}, {@link Integer}, {@link Float}, {@link Double},{@link String} )

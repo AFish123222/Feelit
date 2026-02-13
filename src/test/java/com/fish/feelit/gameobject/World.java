@@ -12,7 +12,7 @@ import static java.lang.Math.*;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
+@Deprecated
 public class World {
     private long window;
 

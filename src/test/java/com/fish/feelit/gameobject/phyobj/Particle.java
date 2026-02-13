@@ -1,5 +1,7 @@
 package com.fish.feelit.gameobject.phyobj;
 
+import com.fish.feelit.gameobject.World;
+@Deprecated
 public class Particle extends PhysicalObject {
     private String name;
 
@@ -33,20 +35,24 @@ public class Particle extends PhysicalObject {
         return quantity;
     }
 
-    public void setup(ElectricField resultantEField, float dt) {
-        // 受力分析
-        float Fx = this.quantity * resultantEField.getEx();
-        float Fy = this.quantity * resultantEField.getEy();
-        // 牛二
-        float ax = Fx / this.mass;
-        float ay = Fy / this.mass;
-        // 运动步进
-        this.vx = ax * dt;
-        this.vy = ay * dt;
-        this.x += this.vx * dt;
-        this.y += this.vy * dt;
+//    public void setup(ElectricField resultantEField, float dt) {
+//        // 受力分析
+//        float Fx = this.quantity * resultantEField.getEx();
+//        float Fy = this.quantity * resultantEField.getEy();
+//        // 牛二
+//        float ax = Fx / this.mass;
+//        float ay = Fy / this.mass;
+//        // 运动步进
+//        this.vx = ax * dt;
+//        this.vy = ay * dt;
+//        this.x += this.vx * dt;
+//        this.y += this.vy * dt;
+//    }
+
+    static void main() {
+        World world = new World();
+
+
     }
-
-
 
 }

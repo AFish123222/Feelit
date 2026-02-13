@@ -1,39 +1,58 @@
-package com.fish.feelit;
+package com.fish.feelit;// TODO: 完善JavaDoc注释
+// TODO: 1.命令行生成phyobj对象，更改物理量 --> 2.外部脚本（批处理指令）生成
+// TODO: 将场类实例推入数组，存储在world.context对象供PhyObj.setup使用
 
-import com.fish.feelit.gameobject.World;
-import com.fish.feelit.gameobject.phyobj.Particle;
-import com.fish.feelit.gameobject.phyobj.PhysicalObject;
+// TODO:写UI
+//          Q1: 另开窗口，线程通讯 or opengl立即模式写UI&动画?
 
-import static java.awt.SystemColor.window;
 
-//TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
-// 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
+
+import com.fish.feelit.gameobj.World;
+import com.fish.feelit.gameobj.phyobj.Ball;
+import com.fish.feelit.gameobj.phyobj.Particle;
+import com.fish.feelit.gameobj.phyobj.PhysicalObject;
+import com.fish.feelit.util.log.Logger;
+
+import java.util.ArrayList;
+
+import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.opengl.GL11.*;
+
 public class Main {
-    static void main() throws InterruptedException {
-        PhysicalObject[] phyObjs = new PhysicalObject[0];
-        // Ball obj = Ball(String name, float mass, float quantity)
-        Particle particleA = new Particle("A",10f , 1f, 0f, 0f, 0f, 0f);
-        phyObjs[0] = particleA;
+    static void main() {
+        Logger logger = new Logger();
 
-        ElectricField[] eFields = new ElectricField[0];
-//        UniformElectricField eFieldA = UniformElectricField(String name,vec fieldVector);
-        UniformElectricField eFieldA = UniformElectricField("Ea",2.0f,45*DEGEREE);
-        eFields[0] = eFieldA;
-        ElectricField resultantElectricField = ElectricField.getElectricField().Summarize(eFieldA);
+        World world =  new World();
+        long window = world.getWindow();
 
-        World world2d =  new World();
-        float dt = 0.1f;
-        // Main Cycle
-        while (!window.shouldClosed()) {
-//            for(PhysicalObject phyObj : phyObjs) {
-//                phyObj.setup(resultantElectricField, dt);
-//                phyObj.draw();
-//            }
-            particleA.setup();
-            particleA.draw();
-            Thread.sleep((long) dt*1000);
+        ArrayList<Particle> pars = new ArrayList<>();
+        pars.add(new Particle("A",0.0f, 0.0f, 0.1f, 0.0f, 1.0f, 0.2f, 0.3f, 1.0f, 0.0f, 0.0f));
+        pars.add(new Particle("B",-1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.2f, 0.2f, 0.0f, 1.0f, 0.0f));
+
+        long time = 1;
+        while (!glfwWindowShouldClose(window)) {
+            glfwPollEvents();
+            // ESC退出
+            if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_TRUE) {
+                glfwSetWindowShouldClose(window, true);
+            }
+
+            glColor3f(0.0f, 0.0f, 0.0f);
+
+            float dt = 0.05f;
+            for(Particle par : pars) {
+                par.update(dt);
+                par.draw();
+            }
+
+            glfwSwapBuffers(window);
+            time++;
         }
-
-        world2d.close();
     }
+
+
+
+
+
+
 }
