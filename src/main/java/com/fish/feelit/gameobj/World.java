@@ -96,7 +96,7 @@ public class World {
          * @return 窗口指针
          */
         private long createWindow() {
-                long window = glfwCreateWindow(500, 500, "LWJGL Triangle", 0, 0);
+                long window = glfwCreateWindow(500, 500, "Feelit", 0, 0);
                 if (window == 0) {
                         throw new RuntimeException("Failed to create the GLFW window");
                 }
