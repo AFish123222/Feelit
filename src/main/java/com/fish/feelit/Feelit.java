@@ -7,10 +7,7 @@ package com.fish.feelit;// TODO: 完善JavaDoc注释
 
 
 
-import com.fish.feelit.gameobj.World;
-import com.fish.feelit.gameobj.phyobj.Ball;
-import com.fish.feelit.gameobj.phyobj.Particle;
-import com.fish.feelit.gameobj.phyobj.PhysicalObject;
+import com.fish.feelit.gameobj.World;import com.fish.feelit.gameobj.phyobj.Particle;
 import com.fish.feelit.util.log.Logger;
 
 import java.util.ArrayList;
@@ -18,8 +15,9 @@ import java.util.ArrayList;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
 
-public class Main {
-    static void main() {
+public class Feelit implements Runnable {
+    @Override
+    public void run() {
         Logger logger = new Logger();
 
         World world =  new World();
@@ -29,7 +27,9 @@ public class Main {
         pars.add(new Particle("A",0.0f, 0.0f, 0.1f, 0.0f, 1.0f, 0.2f, 0.3f, 1.0f, 0.0f, 0.0f));
         pars.add(new Particle("B",-1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.2f, 0.2f, 0.0f, 1.0f, 0.0f));
 
-        long time = 1;
+        long tick = 1;
+        byte tickPerSecond = 20;
+        float dt = 1f/tickPerSecond;
         while (!glfwWindowShouldClose(window)) {
             glfwPollEvents();
             // ESC退出
@@ -39,20 +39,17 @@ public class Main {
 
             glColor3f(0.0f, 0.0f, 0.0f);
 
-            float dt = 0.05f;
             for(Particle par : pars) {
                 par.update(dt);
                 par.draw();
             }
 
             glfwSwapBuffers(window);
-            time++;
+            tick++;
         }
     }
 
-
-
-
-
-
+    public static void main() {
+        new Thread(new Feelit()).start();
+    }
 }
