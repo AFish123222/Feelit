@@ -16,15 +16,15 @@ public class Particle extends PhysicalObject {
        private double quantity; //电荷量q
        private float r,g,b; //粒子颜色
 
-        /** <h5>Particle粒子类的构造函数{@link #Particle(String, float, float, float, float, float, float, float, float, float, float)}</h5>
+        /** <h5>Particle粒子类的构造函数Particle()</h5>
          * {@inheritDoc}
          * @param x 初始位置(x,y)
          * @param y 初始位置(x,y)
          * @param vx 初速vec(vx,vy)
          * @param vy 初速vec(vx,vy)
          * @param radius 粒子半径，在{@link Particle#draw()}中传入{@link org.lwjgl.opengl.GL11#glPointSize(float radius)}
-         * @param mass 质量m，在{@link Particle#update(float dt)}参与牛二等
-         * @param quantity 电荷量q,在{@link Particle#update(float dt)}参与洛伦兹力qvB、电场力qE等
+         * @param mass 质量m，在{@link Particle#update(double dt)}参与牛二等
+         * @param quantity 电荷量q,在{@link Particle#update(double dt)}参与洛伦兹力qvB、电场力qE等
          * @param r 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          * @param g 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          * @param b 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
@@ -40,7 +40,7 @@ public class Particle extends PhysicalObject {
         }
 
         /** <h4>绘制方法draw()</h4>
-         * 请在渲染循环中，更新({@link #update(float)})后调用
+         * 请在渲染循环中，更新({@link #update(double)})后调用
          */
         public void draw() {
                 glColor3f(r, g, b);
@@ -60,22 +60,85 @@ public class Particle extends PhysicalObject {
         public void update(double dt) {
                 double B = 1D;
                 double E = 0.03D;
+                class Fuctions{
+                        double ax(double vy_last) {
+                                double Fx = quantity * vy_last * B;
+                                return Fx / mass;
+                        }
+                        double ay(double vx_last) {
+                                double Fy = quantity * E - quantity * vx_last * B;
+                                return Fy / mass;
+                        }
+                        double vx(double vxlast, double axlast) {
+                                return vxlast + axlast * dt;
+                        }
+                        double vy(double vylast, double aylast) {
+                                return vylast + aylast * dt;
+                        }
+                }
                 // 合成力
                 // TODO: 改用自造的vec2d
                 double Fx = quantity * vy * B;
                 double Fy = quantity * E - quantity * vx * B ;
 
+                double ax0 = ax;
+                double ay0 = ay;
                 // 牛二
-                double ax = Fx / mass;
-                double ay = Fy / mass;
+                double ax1 = Fx / mass;
+                double ay1 = Fy / mass;
+
+                double vx0 = vx;
+                double vy0 = vy;
+
+                double x0 = x;
+                double y0 = y;
+
+                class Integral {//积分法集锦
+                        // 矩形积分
+                        double rectangleIntegral(double F0, double f1, double dx) {
+                                double F1 = F0 + f1 * dx;
+                                return F1;
+                        }
+
+                        // 梯形积分
+                        double trapezoidalIntegral(double F0,double f0, double f1, double dx) {
+                                double F1 = F0 + (f0+f1) * dx * 0.5D;
+                                return F1;
+                        }
+
+                        // RK4四阶龙格-库塔方法
+//                        double rk4(double F0, double f0, double dx) {
+//                                double F1 = F0 + f0 * dx;
+//                                double F2 = F1 + f1
+//                                return null;
+//                        }
+                }
 
                 // 步进(积分)
-                /*
-                    此处可理解为矩形近似积分法，dS += f*dx
-                 */
-                vx += ax * dt;
-                vy += ay * dt;
-                x  += vx * dt;
-                y  += vy * dt;
+                //矩形近似积分(欧拉法)
+//                double vx1 = vx0 + ax0 * dt; //dv = a·dt
+//                double vy1 = vy0 + ay0 * dt;
+//                double x1 = x0 + vx0 * dt; //dx = v·dt
+//                double y1 = y0 + vy0 * dt;
+//                double axr = ax1;
+//                double ayr = ay1;
+//                double vxr = vx1;
+//                double vyr = vy1;
+//                double xr = x1;
+//                double yr = y1;
+//                //梯形近似积分 //没用
+//                double vx1 = vx0 + (ax0 + ax1) * dt * 0.5D; //dv = a·dt
+//                double vy1 = vy0 + (ay0 + ay1) * dt * 0.5D;
+//                double x1  = x0  + (vx0 + vx1) * dt * 0.5D; //dx = v·dt
+//                double y1  = y0 +  (vy0 + vy1) * dt * 0.5D;
+                // RK4四阶龙格-库塔方法
+
+                //更新字段
+                ax = axr;//r->result
+                ay = ayr;
+                vx = vxr;
+                vy = vyr;
+                x  = xr;
+                y  = yr;
         }
 }
