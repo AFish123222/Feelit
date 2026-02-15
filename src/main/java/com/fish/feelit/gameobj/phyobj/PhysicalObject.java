@@ -26,7 +26,7 @@ public class PhysicalObject {
         vy;
         /**
          * protected字段 double 加速度ax,ay<br>
-         * fixme:这个算石山一部分，本不应存上一帧的加速度用于{@link Particle#draw()}内
+         * fixme: 这个算石山一部分，本不应存上一帧的加速度用于{@link Particle#drawParticle()}内
          */
         protected double ax,
         /**
