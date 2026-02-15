@@ -52,12 +52,16 @@ public class Feelit implements Runnable {
 
         // 临时作注册表register
         ArrayList<Particle> pars = new ArrayList<>();
-        pars.add(new Particle("A",0.0D, 0.0D, 0.1D, 0.0D, 1.0f, 0.2D, 0.3D, 1.0f, 0.0f, 0.0f));
-        pars.add(new Particle("B",-1.0D, 0.0D, 0.0D, 0.0D, 1.0f, 0.2D, 0.2D, 0.0f, 1.0f, 0.0f));
+        pars.add(new Particle("A",0.0D, 0.0D, 0.1D, 0.0D, 2.0f, 0.2D, 0.3D, 1.0f, 0.0f, 0.0f));
+        pars.add(new Particle("B",-1.0D, 0.0D, 0.0D, 0.0D, 2.0f, 0.2D, 0.2D, 0.0f, 1.0f, 0.0f));
 
         long tick = 1;
         byte tickPerSecond = 20;
         double dt = 1f/tickPerSecond;
+        // 启用Alpha混合
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        // 主循环
         while (!glfwWindowShouldClose(window)) {
             glfwPollEvents();
             // ESC退出
@@ -72,6 +76,7 @@ public class Feelit implements Runnable {
             for(Particle par : pars) {
                 par.update(dt);
                 par.drawParticle();
+                par.drawTrace();
             }
 
             glfwSwapBuffers(window);
