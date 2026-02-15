@@ -64,20 +64,26 @@ public class Particle extends PhysicalObject {
                 glEnd();
         }
 
+        /**
+         * <h4>绘制尾迹darwTrace()</h4>
+         * ps: 线性衰减有bug，会在一定的范围内>1，alpha=1.0f<br>
+         * ps: 算法未优化
+         */
         public void drawTrace() {
                 if (trace.isEmpty()) return;
-                int tailLength =100;
+                int tailLength =200; // todo:以后加入config
                 float minAlpha = 0f;
 
-// 1. 计算实际拖尾范围（最多100个点）
+                // 1. 计算实际拖尾范围（最多100个点）
                 int startIdx = Math.max(0, trace.size() - tailLength);
                 int actualTailLength = trace.size() - startIdx;
 
-// 2. 仅绘制最后100个点（包括小球）
+                // 2. 仅绘制最后100个点（包括小球）
                 for (int i = startIdx; i < trace.size(); i++) {
                         // 计算在拖尾范围内的偏移（0表示小球，1表示倒数第二个点，...，99表示第100个点）
                         int offset = trace.size() - 1 - i; // 0~99
 
+                        // fixme: ，我们需要打一开始就衰减，但会在一定的近处内>1，alpha=1.0f
                         // 3. 计算透明度（线性衰减：小球=1.0，第100个点=0.05）
                         float rate;
                         if (actualTailLength == 1) {
@@ -94,7 +100,7 @@ public class Particle extends PhysicalObject {
 //                        float pointSize = radius * rate;
 
                         // 6. 设置颜色（使用配置的traceColor）
-                        glColor4f(r, g, b, rate);
+                        glColor4f(r, g, b, rate); // todo:tr,tg,tb加入config
 //                        glPointSize(pointSize);
 
                         // 7. 绘制单点
