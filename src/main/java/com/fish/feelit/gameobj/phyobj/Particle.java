@@ -1,5 +1,12 @@
 package com.fish.feelit.gameobj.phyobj;
 
+import com.fish.feelit.util.log.Logger;
+import org.joml.Vector2d;
+
+import java.util.ArrayList;
+import java.util.Collection;
+
+import static java.lang.Math.pow;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL11.GL_POINTS;
 import static org.lwjgl.opengl.GL11.glEnd;
@@ -15,6 +22,13 @@ public class Particle extends PhysicalObject {
         private double mass;
         private double quantity; //电荷量q
         private float r, g, b; //粒子颜色
+        /**
+         * private字段 Arraylist{Vector2d} 轨迹<br>
+         * 在{@link #update(double)}中被塞入<br>
+         * 在{@link #drawTrace()}中读取
+         */
+        private ArrayList<Vector2d> trace =  new ArrayList<>();
+        private Logger logger = new Logger();
 
         /** <h5>Particle粒子类的构造函数Particle()</h5>
          * {@inheritDoc}
@@ -22,7 +36,7 @@ public class Particle extends PhysicalObject {
          * @param y 初始位置(x,y)
          * @param vx 初速vec(vx,vy)
          * @param vy 初速vec(vx,vy)
-         * @param radius 粒子半径，在{@link Particle#draw()}中传入{@link org.lwjgl.opengl.GL11#glPointSize(float radius)}
+         * @param radius 粒子半径，在{@link Particle#drawParticle()}中传入{@link org.lwjgl.opengl.GL11#glPointSize(float radius)}
          * @param mass 质量m，在{@link Particle#update(double dt)}参与牛二等
          * @param quantity 电荷量q,在{@link Particle#update(double dt)}参与洛伦兹力qvB、电场力qE等
          * @param r 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
@@ -42,7 +56,7 @@ public class Particle extends PhysicalObject {
         /** <h4>绘制方法draw()</h4>
          * 请在渲染循环中，更新({@link #update(double)})后调用
          */
-        public void draw() {
+        public void drawParticle() {
                 glColor3f(r, g, b);
                 glPointSize(radius);
                 glBegin(GL_POINTS);
@@ -50,10 +64,50 @@ public class Particle extends PhysicalObject {
                 glEnd();
         }
 
+        public void drawTrace() {
+                if (trace.isEmpty()) return;
+                int tailLength =100;
+                float minAlpha = 0f;
+
+// 1. 计算实际拖尾范围（最多100个点）
+                int startIdx = Math.max(0, trace.size() - tailLength);
+                int actualTailLength = trace.size() - startIdx;
+
+// 2. 仅绘制最后100个点（包括小球）
+                for (int i = startIdx; i < trace.size(); i++) {
+                        // 计算在拖尾范围内的偏移（0表示小球，1表示倒数第二个点，...，99表示第100个点）
+                        int offset = trace.size() - 1 - i; // 0~99
+
+                        // 3. 计算透明度（线性衰减：小球=1.0，第100个点=0.05）
+                        float rate;
+                        if (actualTailLength == 1) {
+                                rate = 1.0f; // 轨迹长度<100时，只有1个点
+                        } else {
+                                // 线性衰减公式：offset从0到99，rate从1.0降到minAlpha
+                                rate = 1.0f - (offset / (float)(actualTailLength - 1)) * (1.0f - minAlpha);
+                        }
+
+                        // 4. 确保rate在[0.05, 1.0]范围内
+                        rate = Math.max(minAlpha, Math.min(1.0f, rate));
+
+                        // 5. 计算点大小（尖尖效果：起点大，终点小）
+//                        float pointSize = radius * rate;
+
+                        // 6. 设置颜色（使用配置的traceColor）
+                        glColor4f(r, g, b, rate);
+//                        glPointSize(pointSize);
+
+                        // 7. 绘制单点
+                        glBegin(GL_POINTS);
+                        glVertex2f((float) trace.get(i).x, (float) trace.get(i).y);
+                        glEnd();
+                }
+        }
+
         /** <h4>更新方法update()</h4>
-         *  tick中，计算受力，更新粒子速度、位置</br>
+         *  tick中，计算受力，更新粒子速度、位置(RK4方法)</br>
          *  <p>
-         *  请在渲染循环中{@link #draw()}前调用
+         *  请在渲染循环中{@link #drawParticle()}前调用
          *
          * @param dt 传入时间间隔
          */
@@ -74,7 +128,7 @@ public class Particle extends PhysicalObject {
                 double vx0 = vx; // 初始速度 (x)
                 double vy0 = vy; // 初始速度 (y)
 
-                //RK4
+                //RK4四阶龙格-库塔方法 (by Qiwen3 2026.2.13)
                 //dv = a·dt
                 double kvx1 = f.ax(vy0);
                         double kvy1 = f.ay(vx0);
@@ -107,5 +161,8 @@ public class Particle extends PhysicalObject {
                         vy = vyr;
                 x = xr;
                         y = yr;
+
+                // 将新位置存入轨迹
+                this.trace.add(new Vector2d(x,y));
         }
 }
