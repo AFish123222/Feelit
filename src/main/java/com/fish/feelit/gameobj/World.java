@@ -1,6 +1,14 @@
 package com.fish.feelit.gameobj;
 
+import com.fish.feelit.gameobj.phyobj.PhysicalObject;
+import com.fish.feelit.util.log.Logger;
+import org.jetbrains.annotations.NotNull;
 import org.lwjgl.opengl.GL;
+
+import javax.swing.*;
+import java.rmi.registry.Registry;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.glfw.GLFW.GLFW_FALSE;
@@ -16,11 +24,16 @@ import static org.lwjgl.opengl.GL11.glViewport;
 
 /**
  * <h1>世界对象类World</h1>
- * 持有：窗口指针 || 基本物理量 || 世界上下文
+ * 持有：窗口指针 || 基本物理量 || 世界上下文 || todo:摄像机
  * **/
 public class World {
         /**
-         * private字段 long 窗口指针
+         * private字段 Logger World的日志器
+         */
+        private static Logger logger = new Logger();
+        /**
+         * private字段 long 窗口指针<br>
+         * <i>窗口指针应该由主类持有，但改不了了</i>
          */
         private final long window;
 
@@ -28,6 +41,13 @@ public class World {
          * private字段 WorldContext 世界上下文
          */
         private WorldContext worldContext;
+
+        /**
+         * private字段 Registry 注册表<br>
+         * // 只提供一个registry API,由{@link Registry}下辖各注册表
+         */
+        private Registry registry;
+
 
         /**
          * <h4>World的构造方法</h4>
@@ -116,7 +136,7 @@ public class World {
 
 
         /**
-         * <h1>世界上下文类WorldContext</h1>
+         * <h2>世界上下文类WorldContext</h2>
          */
         public static class WorldContext {
                 /**
@@ -152,5 +172,39 @@ public class World {
                 private boolean gCanBeChanged() {
                         return true;
                 }
+        }
+
+
+        /**
+         * <h2>游戏对象注册表类Registry</h2>
+         * // 暂时作为{@link World}的内部类，以后会单开
+         */
+        public abstract class AbstractRegistry<T> { // 第一次写<T>泛型
+                String registryName;
+                List<T> objs;
+
+                /**
+                 *<h4>Registry的构造函数</h4>
+                 * @param registryName 注册表的名称
+                 */
+                AbstractRegistry(String registryName) {
+                        this.registryName = registryName;
+                }
+
+                /**
+                 * <h4>注册对象</h4>
+                 * // 这个方法会被多次重载，用于注册不同类的实例
+                 *
+                 * @param t 要注册的类型的实例,要求<b>必须重写toString用于打印实例name</b><br>
+                 */
+                public void register(@NotNull T t) {
+                        objs.add(t);
+                        logger.info( this.toString() + "registered " + t.toString());
+                }
+
+                public String toString() {
+                        return this.registryName;
+                }
+
         }
 }
