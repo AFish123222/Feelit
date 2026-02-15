@@ -40,6 +40,9 @@ public class Logger {
                 if (paramValue instanceof String) {
                         this.info("Parameter " + paramName + " is " + paramValue);
                 }
+                if (paramValue instanceof Long) {
+                        this.info("Parameter " + paramName + " is " + paramValue);
+                }
         }
 
         private String getTime() {
