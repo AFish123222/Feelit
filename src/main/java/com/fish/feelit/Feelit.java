@@ -56,14 +56,14 @@ public class Feelit implements Runnable {
 
         // 临时作注册表register //registry需要getParByName()
         ArrayList<Particle> pars = new ArrayList<>();
-        for(int i=0;i<3;i++) {
+        for(int i=0;i<10;i++) {
             pars.add(new FireWork(
                     "A",
-                    random()*2, 0.0D,
-                    0.0D, random(),
+                    random()*2, random()*0.5f,
+                    0.0D, random()/2,
                     2.0f,
                     0.2D,
-                    0.0D,
+                    0.1D,
                     (float) random(), (float) random(), (float) random()
             ));
         }
@@ -84,7 +84,7 @@ public class Feelit implements Runnable {
                 200D,300D,
                 0D, 0D,
                 1f,
-                1f
+                0.1f
         );
 
         int[][] bitmapTextUpperA = {
@@ -96,7 +96,8 @@ public class Feelit implements Runnable {
         };
 
         long tick = 1;
-        float tickPerSecond = 10f;
+        float tickPerSecond = 5f;
+        Boolean isBinding = false;
 
         // 启用Alpha混合
         glEnable(GL_BLEND);
@@ -150,6 +151,22 @@ public class Feelit implements Runnable {
             ) {
                     dt = 0;
             }
+            // 左ALT & +  ==> 绑定
+            if (
+                    glfwGetKey(window, GLFW_KEY_LEFT_ALT) == GLFW_TRUE
+                        &
+                    glfwGetKey(window, GLFW_KEY_KP_ADD) == GLFW_TRUE
+            ) {
+                    isBinding = true;
+            }
+            // 左ALT & -  ==> 绑定
+            if (
+                    glfwGetKey(window, GLFW_KEY_LEFT_ALT) == GLFW_TRUE
+                        &
+                    glfwGetKey(window, GLFW_KEY_KP_SUBTRACT) == GLFW_TRUE
+            ) {
+                    isBinding = false;
+            }
 
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -183,11 +200,16 @@ public class Feelit implements Runnable {
                 glVertex2f(0f,1f);
                 glVertex2f(0f,0f);
             glEnd();
+            if (isBinding) {
+                mainCamera.setPosition(
+                        pars.getFirst().getX(),
+                        pars.getFirst().getY()
+                );
+            }
+            else {
+                mainCamera.setPosition(0,3);
+            }
 
-            mainCamera.setPosition(
-                    pars.getFirst().getX(),
-                    pars.getFirst().getY()
-            );
             //绑定parA
             for(Particle par : pars) {
                 pars = par.update(dt, (ArrayList<Particle>) pars.clone());
