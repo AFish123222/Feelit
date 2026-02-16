@@ -118,6 +118,24 @@ public class Particle extends PhysicalObject {
                 }
         }
 
+        public void drawVelocity() {
+                double Lx = x;
+                double Ly = y;
+                Lx = x + vx;
+                Ly = y + vy;
+                float t =0.1f;
+                glColor3f(r, g, b+1f);
+                glPointSize(1);
+                glBegin(GL_LINE_LOOP);
+                glVertex2f((float) x, (float) y);
+                glVertex2f((float) Lx, (float) Ly);
+                glEnd();
+                glPointSize(5);
+                glBegin(GL_POINTS);
+                glVertex2f((float) Lx, (float) Ly);
+                glEnd();
+        }
+
         /** <h4>更新方法update()</h4>
          *  tick中，计算受力，更新粒子速度、位置(RK4方法)</br>
          *  <p>
