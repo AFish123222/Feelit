@@ -57,6 +57,10 @@ public class Camera2d extends AbstractGameObject{
                 return zoom;
         }
 
+        public void setZoom (float zoom) {
+                this.zoom = zoom;
+        }
+
         public void init(long windowPtr) {
                 int[] width = new int[1];
                 int[] height = new int[1];
