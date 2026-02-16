@@ -56,10 +56,10 @@ public class Feelit implements Runnable {
         pars.add(new Particle(
                     "A",
                     0.0D, 0.0D,
-                    0.0D, 0.0D,
+                    0.0D, 0.1D,
                     2.0f,
                     0.2D,
-                    0.01D,
+                    0.0D,
                     1.0f, 0.0f, 0.0f
         ));
         pars.add(new Particle(
