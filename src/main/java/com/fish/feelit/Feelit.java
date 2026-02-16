@@ -8,7 +8,9 @@ package com.fish.feelit;// TODO: 完善JavaDoc注释
 
 
 import com.fish.feelit.gameobj.Camera2d;
-import com.fish.feelit.gameobj.World;import com.fish.feelit.gameobj.phyobj.Particle;
+import com.fish.feelit.gameobj.World;
+import com.fish.feelit.gameobj.firework.FireWork;
+import com.fish.feelit.gameobj.phyobj.Particle;
 import com.fish.feelit.util.log.Logger;
 
 import java.util.ArrayList;
@@ -53,7 +55,7 @@ public class Feelit implements Runnable {
 
         // 临时作注册表register //registry需要getParByName()
         ArrayList<Particle> pars = new ArrayList<>();
-        pars.add(new Particle(
+        pars.add(new FireWork(
                     "A",
                     0.0D, 0.0D,
                     0.0D, 0.1D,
@@ -137,6 +139,13 @@ public class Feelit implements Runnable {
             ) {
                 tickPerSecond /= 1.01f;
             }
+            // SPACE  ==> 暂停
+            if (
+                    glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_TRUE
+            ) {
+                dt = 0;
+            }
+
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             glClearColor(0, 0, 0, 1);
@@ -176,7 +185,7 @@ public class Feelit implements Runnable {
             );
             //绑定parA
             for(Particle par : pars) {
-                par.update(dt);
+                pars = par.update(dt, (ArrayList<Particle>) pars.clone());
                 par.drawParticle();
                 par.drawTrace();
                 par.drawVelocity();

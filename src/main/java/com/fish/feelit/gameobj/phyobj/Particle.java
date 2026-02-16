@@ -18,17 +18,18 @@ import static org.lwjgl.opengl.GL11.glVertex2f;
  * 父类：物理物体{@link PhysicalObject}
  */
 public class Particle extends PhysicalObject {
-        private float radius;
-        private double mass;
-        private double quantity; //电荷量q
-        private float r, g, b; //粒子颜色
+        protected float radius;
+        protected double mass;
+        protected double quantity; //电荷量q
+        protected float r, g, b; //粒子颜色
         /**
          * private字段 Arraylist{Vector2d} 轨迹<br>
          * 在{@link #update(double)}中被塞入<br>
          * 在{@link #drawTrace()}中读取
          */
-        private ArrayList<Vector2d> trace =  new ArrayList<>();
-        private Logger logger = new Logger();
+        protected ArrayList<Vector2d> trace =  new ArrayList<>();
+        protected Logger logger = new Logger();
+        protected Boolean showVelocity = true;
 
         /** <h5>Particle粒子类的构造函数Particle()</h5>
          * {@inheritDoc}
@@ -119,21 +120,27 @@ public class Particle extends PhysicalObject {
         }
 
         public void drawVelocity() {
-                double Lx = x;
-                double Ly = y;
-                Lx = x + vx;
-                Ly = y + vy;
-                float t =0.1f;
-                glColor3f(r, g, b+1f);
-                glPointSize(1);
-                glBegin(GL_LINE_LOOP);
-                glVertex2f((float) x, (float) y);
-                glVertex2f((float) Lx, (float) Ly);
-                glEnd();
-                glPointSize(5);
-                glBegin(GL_POINTS);
-                glVertex2f((float) Lx, (float) Ly);
-                glEnd();
+                if (canShowVelocity()){
+                        double Lx = x;
+                        double Ly = y;
+                        Lx = x + vx;
+                        Ly = y + vy;
+                        float t =0.1f;
+                        glColor3f(r, g, b+1f);
+                        glPointSize(1);
+                        glBegin(GL_LINE_LOOP);
+                        glVertex2f((float) x, (float) y);
+                        glVertex2f((float) Lx, (float) Ly);
+                        glEnd();
+                        glPointSize(5);
+                        glBegin(GL_POINTS);
+                        glVertex2f((float) Lx, (float) Ly);
+                        glEnd();
+                }
+        }
+
+        protected Boolean canShowVelocity() {
+                return showVelocity;
         }
 
         /** <h4>更新方法update()</h4>
@@ -142,8 +149,9 @@ public class Particle extends PhysicalObject {
          *  请在渲染循环中{@link #drawParticle()}前调用
          *
          * @param dt 传入时间间隔
+         * @param particles 子类{@link com.fish.feelit.gameobj.firework.FireWork}覆写需要
          */
-        public void update(double dt) {
+        public ArrayList<Particle> update(double dt, ArrayList<Particle> particles) {
                 double B = 1D; // 磁场强度 (z方向)
                 double E = 0.03D; // 电场强度 (y方向)
 
@@ -196,5 +204,10 @@ public class Particle extends PhysicalObject {
 
                 // 将新位置存入轨迹
                 this.trace.add(new Vector2d(x,y));
+                return particles;
+        }
+
+        public void setShowVelocity(Boolean showVelocity) {
+                this.showVelocity = showVelocity;
         }
 }
