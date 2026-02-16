@@ -30,6 +30,7 @@ public class Particle extends PhysicalObject {
         protected ArrayList<Vector2d> trace =  new ArrayList<>();
         protected Logger logger = new Logger();
         protected Boolean showVelocity = true;
+        protected int tailLength = 100;
 
         /** <h5>Particle粒子类的构造函数Particle()</h5>
          * {@inheritDoc}
@@ -80,7 +81,7 @@ public class Particle extends PhysicalObject {
          */
         public void drawTrace() {
                 if (trace.isEmpty()) return;
-                int tailLength =200; // todo:以后加入config
+                tailLength =20; // todo:以后加入config
                 float minAlpha = 0f;
 
                 // 1. 计算实际拖尾范围（最多100个点）
