@@ -84,6 +84,13 @@ public class Feelit implements Runnable {
         }
     }
 
+    private void init() {}
+    private void loop() {
+            // 主循环在这
+            // 架构有问题，先不动
+    }
+    private void cleanup() {}
+
     public static void main() {
         new Thread(new Feelit()).start();
     }
