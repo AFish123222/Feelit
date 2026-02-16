@@ -15,6 +15,7 @@ import com.fish.feelit.util.log.Logger;
 
 import java.util.ArrayList;
 
+import static java.lang.Math.random;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
 
@@ -55,24 +56,28 @@ public class Feelit implements Runnable {
 
         // 临时作注册表register //registry需要getParByName()
         ArrayList<Particle> pars = new ArrayList<>();
-        pars.add(new FireWork(
+        for(int i=0;i<3;i++) {
+            pars.add(new FireWork(
                     "A",
-                    0.0D, 0.0D,
-                    0.0D, 0.1D,
+                    random()*2, 0.0D,
+                    0.0D, random(),
                     2.0f,
                     0.2D,
                     0.0D,
-                    1.0f, 0.0f, 0.0f
-        ));
-        pars.add(new Particle(
-                "B",
-                -1.0D, 0.0D,
-                0.0D, 0.0D,
-                2.0f,
-                0.2D,
-                0.2D,
-                0.0f, 1.0f, 0.0f
-        ));
+                    (float) random(), (float) random(), (float) random()
+            ));
+        }
+
+
+//        pars.add(new Particle(
+//                "B",
+//                -1.0D, 0.0D,
+//                0.0D, 0.0D,
+//                2.0f,
+//                0.2D,
+//                0.2D,
+//                0.0f, 1.0f, 0.0f
+//        ));
 
         Camera2d mainCamera = new Camera2d(
                 "mainCamera",
@@ -143,7 +148,7 @@ public class Feelit implements Runnable {
             if (
                     glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_TRUE
             ) {
-                dt = 0;
+                    dt = 0;
             }
 
 

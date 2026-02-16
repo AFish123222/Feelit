@@ -6,8 +6,12 @@ import org.lwjgl.opengl.GL11;
 import java.util.ArrayList;
 
 import static java.lang.Math.*;
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL11.glEnd;
+import static org.lwjgl.opengl.GL11.glVertex2f;
 
 public class FireWork extends Particle {
+        private float boomHeight = 6;
 
         /**
          * <h5>Firework烟花类的构造函数Particle()</h5>
@@ -29,12 +33,15 @@ public class FireWork extends Particle {
                 super(name, x, y, vx, vy, radius, mass, 0, r, g, b);
         }
 
-        public ArrayList<Particle> update(double dt, ArrayList<Particle> particles) {
+        public ArrayList<Particle> update(double dt, ArrayList<Particle> particles) {//起爆高度
 //                logger.printParamValue("y",y );
-                if (y<1f) {
+                boomHeight = 6f;
+                if (y < boomHeight) {
                         particles =  super.update(dt,particles);
                 }
                 else {
+
+
 //                        logger.info("OK");
                         for (int i=0; i<100; i++) {
                                 double fireV = random();
@@ -56,6 +63,16 @@ public class FireWork extends Particle {
 
                 }
                 return particles;
+        }
+
+        @Override
+        public void drawParticle() {
+                super.drawParticle();
+                glColor3f(1.0f, 1.0f, 1.0f);
+                glBegin(GL_LINES);
+                        glVertex2f(-10f,boomHeight);
+                        glVertex2f(10f,boomHeight);
+                glEnd();
         }
 
 }
