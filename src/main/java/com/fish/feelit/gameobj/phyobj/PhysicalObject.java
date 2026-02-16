@@ -1,5 +1,7 @@
 package com.fish.feelit.gameobj.phyobj;
 
+import com.fish.feelit.gameobj.AbstractGameObject;
+
 /**
  * <h1>物理物体类PhysicalObject</h1>
  */

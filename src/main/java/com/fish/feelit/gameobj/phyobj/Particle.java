@@ -53,6 +53,14 @@ public class Particle extends PhysicalObject {
                 this.b = b;
         }
 
+        public double getX() {
+                return x;
+        }
+
+        public double getY() {
+                return y;
+        }
+
         /** <h4>绘制方法draw()</h4>
          * 请在渲染循环中，更新({@link #update(double)})后调用
          */
@@ -60,7 +68,7 @@ public class Particle extends PhysicalObject {
                 glColor3f(r, g, b);
                 glPointSize(radius);
                 glBegin(GL_POINTS);
-                glVertex2f((float) x, (float) y);
+                        glVertex2f((float) x, (float) y);
                 glEnd();
         }
 
@@ -105,7 +113,7 @@ public class Particle extends PhysicalObject {
 
                         // 7. 绘制单点
                         glBegin(GL_POINTS);
-                        glVertex2f((float) trace.get(i).x, (float) trace.get(i).y);
+                                glVertex2f((float) trace.get(i).x, (float) trace.get(i).y);
                         glEnd();
                 }
         }

@@ -7,6 +7,7 @@ package com.fish.feelit;// TODO: 完善JavaDoc注释
 
 
 
+import com.fish.feelit.gameobj.Camera2d;
 import com.fish.feelit.gameobj.World;import com.fish.feelit.gameobj.phyobj.Particle;
 import com.fish.feelit.util.log.Logger;
 
@@ -50,10 +51,19 @@ public class Feelit implements Runnable {
         World world =  new World();
         long window = world.getWindow();
 
-        // 临时作注册表register
+        // 临时作注册表register //registry需要getParByName()
         ArrayList<Particle> pars = new ArrayList<>();
         pars.add(new Particle("A",0.0D, 0.0D, 0.1D, 0.0D, 2.0f, 0.2D, 0.3D, 1.0f, 0.0f, 0.0f));
         pars.add(new Particle("B",-1.0D, 0.0D, 0.0D, 0.0D, 2.0f, 0.2D, 0.2D, 0.0f, 1.0f, 0.0f));
+
+        Camera2d mainCamera = new Camera2d(
+                "mainCamera",
+                200D,300D,
+                0D, 0D,
+                1f,
+                1f
+        );
+//        mainCamera.init(window); // fixme 无物体
 
         long tick = 1;
         byte tickPerSecond = 20;
@@ -71,8 +81,11 @@ public class Feelit implements Runnable {
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             glClearColor(0, 0, 0, 1);
-            glColor3f(0.0f, 0.0f, 0.0f);
+//            glColor3f(0.0f, 0.0f, 0.0f);
 
+            mainCamera.drawInit();
+            mainCamera.setPosition(pars.getFirst().getX(), pars.getFirst().getY()); //绑定parA
+//            logger.printParamValue("Camera", mainCamera.getPosition());
             for(Particle par : pars) {
                 par.update(dt);
                 par.drawParticle();
