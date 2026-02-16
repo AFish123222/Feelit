@@ -53,8 +53,24 @@ public class Feelit implements Runnable {
 
         // 临时作注册表register //registry需要getParByName()
         ArrayList<Particle> pars = new ArrayList<>();
-        pars.add(new Particle("A",0.0D, 0.0D, 0.1D, 0.0D, 2.0f, 0.2D, 0.3D, 1.0f, 0.0f, 0.0f));
-        pars.add(new Particle("B",-1.0D, 0.0D, 0.0D, 0.0D, 2.0f, 0.2D, 0.2D, 0.0f, 1.0f, 0.0f));
+        pars.add(new Particle(
+                    "A",
+                    0.0D, 0.0D,
+                    0.1D, 0.0D,
+                    2.0f,
+                    0.2D,
+                    0.3D,
+                    1.0f, 0.0f, 0.0f
+        ));
+        pars.add(new Particle(
+                "B",
+                -1.0D, 0.0D,
+                0.0D, 0.0D,
+                2.0f,
+                0.2D,
+                0.2D,
+                0.0f, 1.0f, 0.0f
+        ));
 
         Camera2d mainCamera = new Camera2d(
                 "mainCamera",
@@ -63,7 +79,6 @@ public class Feelit implements Runnable {
                 1f,
                 1f
         );
-//        mainCamera.init(window); // fixme 无物体
 
         long tick = 1;
         byte tickPerSecond = 20;
@@ -81,11 +96,12 @@ public class Feelit implements Runnable {
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             glClearColor(0, 0, 0, 1);
-//            glColor3f(0.0f, 0.0f, 0.0f);
 
             mainCamera.drawInit();
-            mainCamera.setPosition(pars.getFirst().getX(), pars.getFirst().getY()); //绑定parA
-//            logger.printParamValue("Camera", mainCamera.getPosition());
+            mainCamera.setPosition(
+                    pars.getFirst().getX(),
+                    pars.getFirst().getY()
+            ); //绑定parA
             for(Particle par : pars) {
                 par.update(dt);
                 par.drawParticle();
