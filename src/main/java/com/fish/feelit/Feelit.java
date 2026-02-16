@@ -56,10 +56,10 @@ public class Feelit implements Runnable {
         pars.add(new Particle(
                     "A",
                     0.0D, 0.0D,
-                    0.1D, 0.0D,
+                    0.0D, 0.0D,
                     2.0f,
                     0.2D,
-                    0.3D,
+                    0.01D,
                     1.0f, 0.0f, 0.0f
         ));
         pars.add(new Particle(
@@ -80,32 +80,107 @@ public class Feelit implements Runnable {
                 1f
         );
 
+        int[][] bitmapTextUpperA = {
+                {0,0,1,1},
+                {0,1,0,1},
+                {1,0,0,1},
+                {1,1,1,1},
+                {1,0,0,1}
+        };
+
         long tick = 1;
-        byte tickPerSecond = 20;
-        double dt = 1f/tickPerSecond;
+        float tickPerSecond = 10f;
+
         // 启用Alpha混合
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         // 主循环
         while (!glfwWindowShouldClose(window)) {
+
+
+            double dt = 1f/tickPerSecond;
+
             glfwPollEvents();
-            // ESC退出
+            // ESC -> 退出
             if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_TRUE) {
                 glfwSetWindowShouldClose(window, true);
+            }
+            // 左CTRL & 数字小键盘+  -> zoom+
+            if (
+                    glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_TRUE
+                            &&
+                    glfwGetKey(window, GLFW_KEY_KP_ADD) == GLFW_TRUE
+            ) {
+                mainCamera.setZoom(mainCamera.getZoom()*1.05f);
+            }
+            // 左CTRL & 数字小键盘-  -> zoom-
+            if (
+                    glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_TRUE
+                            &&
+                            glfwGetKey(window, GLFW_KEY_KP_SUBTRACT) == GLFW_TRUE
+            ) {
+                mainCamera.setZoom(mainCamera.getZoom()/1.05f);
+            }
+            // 左CTRL & 方向左  ==> tickPerSecond-
+            if (
+                    glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_TRUE
+                            &&
+                    glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_TRUE
+            ) {
+                tickPerSecond *= 1.01f;
+            }
+            // 左CTRL & 方向右  ==> tickPerSecond+
+            if (
+                    glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_TRUE
+                            &&
+                    glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_TRUE
+            ) {
+                tickPerSecond /= 1.01f;
+                logger.info("tickPerSecond: " + tickPerSecond);
             }
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             glClearColor(0, 0, 0, 1);
 
+//                // draw bitmap "A"
+//                glColor3f(0f, 0f, 1.0f);
+//                for (int r = -1; r < 4 ;) {
+//                    r++;
+//                    for (int c = -1; c < 3;) {
+//                        c++;
+//                        if (bitmapTextUpperA[4-r][c] == 1) {
+//                            float x = c;
+//                            float y = r;
+//                            glPointSize(50f);
+//                            glColor3f(1,1,0);
+//                            glBegin(GL_POINTS);
+//                            glVertex2f(x,y);
+//                            glEnd();
+//                        }
+//                    }
+//                }
             mainCamera.drawInit();
+
+            glColor3f(1.0f, 1.0f, 1.0f);
+            glBegin(GL_LINES);
+                glVertex2f(-1f,0f);
+                glVertex2f(1f,0f);
+                glVertex2f(0f,0f);
+                glVertex2f(0f,-1f);
+                glVertex2f(0f,1f);
+                glVertex2f(0f,0f);
+            glEnd();
+
             mainCamera.setPosition(
                     pars.getFirst().getX(),
                     pars.getFirst().getY()
-            ); //绑定parA
+            );
+            //绑定parA
             for(Particle par : pars) {
                 par.update(dt);
                 par.drawParticle();
                 par.drawTrace();
+                par.drawVelocity();
             }
 
             glfwSwapBuffers(window);
