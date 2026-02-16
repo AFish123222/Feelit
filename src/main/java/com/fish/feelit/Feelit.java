@@ -136,7 +136,6 @@ public class Feelit implements Runnable {
                     glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_TRUE
             ) {
                 tickPerSecond /= 1.01f;
-                logger.info("tickPerSecond: " + tickPerSecond);
             }
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
