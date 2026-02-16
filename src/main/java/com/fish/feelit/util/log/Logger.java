@@ -1,5 +1,8 @@
 package com.fish.feelit.util.log;
 
+import org.joml.Vector2d;
+
+import java.awt.*;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
@@ -42,6 +45,9 @@ public class Logger {
                 }
                 if (paramValue instanceof Long) {
                         this.info("Parameter " + paramName + " is " + paramValue);
+                }
+                if (paramValue instanceof Vector2d) {
+                        this.info("Parameter " + paramName + " is (" + ((Vector2d) paramValue).x + "," + ((Vector2d) paramValue).y + ")");
                 }
         }
 
