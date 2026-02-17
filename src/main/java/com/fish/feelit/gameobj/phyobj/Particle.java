@@ -45,7 +45,7 @@ public class Particle extends PhysicalObject {
          * @param g 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          * @param b 颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          */
-        public Particle(String name, double x, double y, double vx, double vy, float radius, double mass, double quantity, float r, float g, float b) {
+        public Particle(String name, double x, double y, double vx, double vy, float radius, double mass, double quantity, float r, float g, float b, int tailLength) {
                 super(name, x, y, vx, vy);
                 this.radius = radius;
                 this.mass = mass;
@@ -53,6 +53,7 @@ public class Particle extends PhysicalObject {
                 this.r = r;
                 this.g = g;
                 this.b = b;
+                this.tailLength = tailLength;
         }
 
         public double getX() {
@@ -81,7 +82,6 @@ public class Particle extends PhysicalObject {
          */
         public void drawTrace() {
                 if (trace.isEmpty()) return;
-                tailLength =20; // todo:以后加入config
                 float minAlpha = 0f;
 
                 // 1. 计算实际拖尾范围（最多100个点）
