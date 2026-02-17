@@ -1,12 +1,16 @@
-package com.fish.feelit.gameobj.phyobj;
+package com.fish.feelit.gameobj.phyobj.particle;
 
+import com.fish.feelit.gameobj.phyobj.Ball;
+import com.fish.feelit.gameobj.phyobj.PhysicalObject;
+import com.fish.feelit.gameobj.phyobj.field.UniformElectricField;
+import com.fish.feelit.gameobj.phyobj.particle.firework.FireWork;
 import com.fish.feelit.util.log.Logger;
 import org.joml.Vector2d;
+import org.joml.Vector2f;
+import org.joml.Vector3d;
 
 import java.util.ArrayList;
-import java.util.Collection;
 
-import static java.lang.Math.pow;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL11.GL_POINTS;
 import static org.lwjgl.opengl.GL11.glEnd;
@@ -150,61 +154,87 @@ public class Particle extends PhysicalObject {
          *  请在渲染循环中{@link #drawParticle()}前调用
          *
          * @param dt 传入时间间隔
-         * @param particles 子类{@link com.fish.feelit.gameobj.firework.FireWork}覆写需要
+         * @param particles 子类{@link FireWork}覆写需要
          */
-        public ArrayList<Particle> update(double dt, ArrayList<Particle> particles) {
-                double B = 1D; // 磁场强度 (z方向)
-                double E = 0.03D; // 电场强度 (y方向)
+        public ArrayList<Particle> update(double dt, ArrayList<Particle> particles, ArrayList<UniformElectricField> uniformElectricFields) {
+                double Bz = 0.1; // 磁场强度 (z方向，改为double)
+                double q = quantity;
 
-                // 速度导数计算 (加速度)
+                // 遍历累加得到合场强
+                Vector2d sumE = new Vector2d();
+                for (UniformElectricField uniformElectricField : uniformElectricFields) {
+                        sumE.add(uniformElectricField.getEFieldVec());
+                }
+
+                // 修正1: 磁场叉乘方向 (v × B) = (vy*Bz, -vx*Bz)
+                // 原代码错误: (-Bz*vy, Bz*vx) -> 应为 (Bz*vy, -Bz*vx)
+                // 但RK4中不需要提前计算F，直接使用Fuctions类
+
+                // 定义RK4的加速度计算函数
                 class Fuctions {
-                        double ax(double vy_last) {
-                                return quantity * vy_last * B / mass;
+                        double ax(double vx, double vy) {
+                                return (q * (sumE.x + Bz * vy)) / mass; // Fx = q*(Ex + vy*Bz)
                         }
-                        double ay(double vx_last) {
-                                return (quantity * E - quantity * vx_last * B) / mass;
+                        double ay(double vx, double vy) {
+                                return (q * (sumE.y - Bz * vx)) / mass; // Fy = q*(Ey - vx*Bz)
                         }
                 }
                 Fuctions f = new Fuctions();
+
+                // RK4四阶龙格-库塔方法
                 double vx0 = vx; // 初始速度 (x)
                 double vy0 = vy; // 初始速度 (y)
 
-                //RK4四阶龙格-库塔方法 (by Qiwen3 2026.2.13)
-                //dv = a·dt
-                double kvx1 = f.ax(vy0);
-                        double kvy1 = f.ay(vx0);
-                double kvx2 = f.ax(vy0 + kvy1 * dt * 0.5);
-                        double kvy2 = f.ay(vx0 + kvx1 * dt * 0.5);
-                double kvx3 = f.ax(vy0 + kvy2 * dt * 0.5);
-                        double kvy3 = f.ay(vx0 + kvx2 * dt * 0.5);
-                double kvx4 = f.ax(vy0 + kvy3 * dt);
-                        double kvy4 = f.ay(vx0 + kvx3 * dt);
+                // 计算k1 (初始时刻)
+                double kvx1 = f.ax(vx0, vy0);
+                double kvy1 = f.ay(vx0, vy0);
+
+                // 计算k2 (半步后)
+                double vx1 = vx0 + kvx1 * dt * 0.5;
+                double vy1 = vy0 + kvy1 * dt * 0.5;
+                double kvx2 = f.ax(vx1, vy1);
+                double kvy2 = f.ay(vx1, vy1);
+
+                // 计算k3 (半步后)
+                double vx2 = vx0 + kvx2 * dt * 0.5;
+                double vy2 = vy0 + kvy2 * dt * 0.5;
+                double kvx3 = f.ax(vx2, vy2);
+                double kvy3 = f.ay(vx2, vy2);
+
+                // 计算k4 (全步后)
+                double vx3 = vx0 + kvx3 * dt;
+                double vy3 = vy0 + kvy3 * dt;
+                double kvx4 = f.ax(vx3, vy3);
+                double kvy4 = f.ay(vx3, vy3);
+
+                // 计算加速度平均值
                 double axr = (kvx1 + 2 * kvx2 + 2 * kvx3 + kvx4) / 6;
-                        double ayr = (kvy1 + 2 * kvy2 + 2 * kvy3 + kvy4) / 6;
-                // 更新速度 (RK4)
+                double ayr = (kvy1 + 2 * kvy2 + 2 * kvy3 + kvy4) / 6;
+
+                // 更新速度
                 double vxr = vx0 + axr * dt;
-                        double vyr = vy0 + ayr * dt;
-                // RK4计算位置 (使用初始速度和加速度中间值)
+                double vyr = vy0 + ayr * dt;
+
+                // RK4计算位置 (使用速度的中间值)
                 double kx1 = vx0;
-                        double ky1 = vy0;
+                double ky1 = vy0;
                 double kx2 = vx0 + kvx1 * dt * 0.5;
-                        double ky2 = vy0 + kvy1 * dt * 0.5;
+                double ky2 = vy0 + kvy1 * dt * 0.5;
                 double kx3 = vx0 + kvx2 * dt * 0.5;
-                        double ky3 = vy0 + kvy2 * dt * 0.5;
+                double ky3 = vy0 + kvy2 * dt * 0.5;
                 double kx4 = vx0 + kvx3 * dt;
-                        double ky4 = vy0 + kvy3 * dt;
+                double ky4 = vy0 + kvy3 * dt;
                 double xr = x + (kx1 + 2 * kx2 + 2 * kx3 + kx4) * dt / 6;
-                        double yr = y + (ky1 + 2 * ky2 + 2 * ky3 + ky4) * dt / 6;
+                double yr = y + (ky1 + 2 * ky2 + 2 * ky3 + ky4) * dt / 6;
+
                 // 更新状态
-                ax = axr;
-                        ay = ayr;
                 vx = vxr;
-                        vy = vyr;
+                vy = vyr;
                 x = xr;
-                        y = yr;
+                y = yr;
 
                 // 将新位置存入轨迹
-                this.trace.add(new Vector2d(x,y));
+                this.trace.add(new Vector2d(x, y));
                 return particles;
         }
 

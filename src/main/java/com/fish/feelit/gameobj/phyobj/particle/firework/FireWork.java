@@ -1,6 +1,7 @@
-package com.fish.feelit.gameobj.firework;
+package com.fish.feelit.gameobj.phyobj.particle.firework;
 
-import com.fish.feelit.gameobj.phyobj.Particle;
+import com.fish.feelit.gameobj.phyobj.field.UniformElectricField;
+import com.fish.feelit.gameobj.phyobj.particle.Particle;
 import org.lwjgl.opengl.GL11;
 
 import java.util.ArrayList;
@@ -33,11 +34,11 @@ public class FireWork extends Particle {
                 super(name, x, y, vx, vy, radius, mass, 0, r, g, b,tailLength);
         }
 
-        public ArrayList<Particle> update(double dt, ArrayList<Particle> particles) {//起爆高度
+        public ArrayList<Particle> update(double dt, ArrayList<Particle> particles, ArrayList<UniformElectricField> uniformElectricFields) {//起爆高度
 //                logger.printParamValue("y",y );
                 boomHeight = 8f;
                 if (y < boomHeight) {
-                        particles =  super.update(dt,particles);
+                        particles =  super.update(dt,particles,uniformElectricFields);
                 }
                 else {
 

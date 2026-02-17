@@ -1,6 +1,5 @@
 package com.fish.feelit.gameobj;
 
-import com.fish.feelit.gameobj.phyobj.Particle;
 import org.joml.Vector2d;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;

@@ -9,12 +9,13 @@ package com.fish.feelit;// TODO: 完善JavaDoc注释
 
 import com.fish.feelit.gameobj.Camera2d;
 import com.fish.feelit.gameobj.World;
-import com.fish.feelit.gameobj.firework.FireWork;
-import com.fish.feelit.gameobj.phyobj.Particle;
+import com.fish.feelit.gameobj.phyobj.field.UniformElectricField;
+import com.fish.feelit.gameobj.phyobj.particle.Particle;
 import com.fish.feelit.util.log.Logger;
 
 import java.util.ArrayList;
 
+import static java.lang.Math.PI;
 import static java.lang.Math.random;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
@@ -55,19 +56,18 @@ public class Feelit implements Runnable {
         long window = world.getWindow();
 
         // 临时作注册表register //registry需要getParByName()
+        //--------//粒子
         ArrayList<Particle> pars = new ArrayList<>();
         pars.add(new Particle(
                 "A",
                 random()*2, random()*0.5f,
-                0.0D, random()/2,
+                1.0D, random()/2,
                 2.0f,
                 0.2D,
                 0.1D,
                 1.0f,0.0f,0.0f,
                 50
-
         ));
-
         pars.add(new Particle(
                 "B",
                 -1.0D, 0.0D,
@@ -78,6 +78,11 @@ public class Feelit implements Runnable {
                 0.0f, 1.0f, 0.0f,
                 100
         ));
+        //--------//电场
+        ArrayList<UniformElectricField> uniformElectricFields = new ArrayList<>();
+        uniformElectricFields.add(
+                new UniformElectricField("UElecFieldA", 0.05f, 90)
+        );
 
         Camera2d mainCamera = new Camera2d(
                 "mainCamera",
@@ -212,7 +217,7 @@ public class Feelit implements Runnable {
 
             //绑定parA
             for(Particle par : pars) {
-                pars = par.update(dt, (ArrayList<Particle>) pars.clone());
+                pars = par.update(dt, (ArrayList<Particle>) pars.clone(), (ArrayList<UniformElectricField>) uniformElectricFields.clone());
                 par.drawParticle();
                 par.drawTrace();
                 par.drawVelocity();
