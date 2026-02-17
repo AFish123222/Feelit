@@ -56,28 +56,28 @@ public class Feelit implements Runnable {
 
         // 临时作注册表register //registry需要getParByName()
         ArrayList<Particle> pars = new ArrayList<>();
-        for(int i=0;i<10;i++) {
-            pars.add(new FireWork(
-                    "A",
-                    random()*2, random()*0.5f,
-                    0.0D, random()/2,
-                    2.0f,
-                    0.2D,
-                    0.1D,
-                    (float) random(), (float) random(), (float) random()
-            ));
-        }
+        pars.add(new Particle(
+                "A",
+                random()*2, random()*0.5f,
+                0.0D, random()/2,
+                2.0f,
+                0.2D,
+                0.1D,
+                1.0f,0.0f,0.0f,
+                50
 
+        ));
 
-//        pars.add(new Particle(
-//                "B",
-//                -1.0D, 0.0D,
-//                0.0D, 0.0D,
-//                2.0f,
-//                0.2D,
-//                0.2D,
-//                0.0f, 1.0f, 0.0f
-//        ));
+        pars.add(new Particle(
+                "B",
+                -1.0D, 0.0D,
+                0.0D, 0.0D,
+                2.0f,
+                0.2D,
+                0.2D,
+                0.0f, 1.0f, 0.0f,
+                100
+        ));
 
         Camera2d mainCamera = new Camera2d(
                 "mainCamera",

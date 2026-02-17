@@ -29,13 +29,13 @@ public class FireWork extends Particle {
          * @param g        颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          * @param b        颜色(r,g,b)Color3f, 0->0.0f, 255->1.0f
          */
-        public FireWork(String name, double x, double y, double vx, double vy, float radius, double mass, double quantity,float r, float g, float b) {
-                super(name, x, y, vx, vy, radius, mass, 0, r, g, b);
+        public FireWork(String name, double x, double y, double vx, double vy, float radius, double mass, double quantity,float r, float g, float b, int tailLength) {
+                super(name, x, y, vx, vy, radius, mass, 0, r, g, b,tailLength);
         }
 
         public ArrayList<Particle> update(double dt, ArrayList<Particle> particles) {//起爆高度
 //                logger.printParamValue("y",y );
-                boomHeight = 6f;
+                boomHeight = 8f;
                 if (y < boomHeight) {
                         particles =  super.update(dt,particles);
                 }
@@ -55,7 +55,8 @@ public class FireWork extends Particle {
                                         radius/2,
                                         mass/4,
                                         (double) 0,
-                                        (float) random(), (float) random(), (float) random()
+                                        (float) random(), (float) random(), (float) random(),
+                                        20
                                 ));
                                 particles.getLast().setShowVelocity(false);
                                 particles.remove(this);
